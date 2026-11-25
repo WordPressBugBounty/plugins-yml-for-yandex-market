@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-11-17 14:09+0300\n"
-"PO-Revision-Date: 2026-11-17 14:11+0300\n"
+"POT-Creation-Date: 2026-11-25 10:45+0300\n"
+"PO-Revision-Date: 2026-11-25 10:45+0300\n"
 "Last-Translator: \n"
 "Language-Team: Maxim Glazunov <djdiplomat477@gmail.com>\n"
 "Language: ru\n"
@@ -2981,15 +2981,15 @@ msgstr "У вариативного товара нет описания"
 msgid "There are no variable attributes to create a unique product name"
 msgstr "Нет вариативных атрибутов для создания уникального названия товара"
 
-#: includes/updates/class-y4ym-plugin-form-activate.php:140
+#: includes/updates/class-y4ym-plugin-form-activate.php:139
 msgid "License data"
 msgstr "Данные лицензии"
 
-#: includes/updates/class-y4ym-plugin-form-activate.php:271
+#: includes/updates/class-y4ym-plugin-form-activate.php:270
 msgid "License data has been updated"
 msgstr "Лицензионные данные были обновлены"
 
-#: includes/updates/class-y4ym-plugin-form-activate.php:272
+#: includes/updates/class-y4ym-plugin-form-activate.php:271
 msgid "Refresh this page"
 msgstr "Обновите эту страницу"
 

@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      0.1.0
- * @version    5.6.0 (29-06-2026)
+ * @version    5.13.1 (25-11-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/includes/feeds/traits/variable
@@ -43,13 +43,22 @@ trait Y4YM_T_Variable_Get_Tn_Ved_Codes {
 	public function get_tn_ved_codes( $wrapper_tag_name = 'tn-ved-codes', $result_xml = '' ) {
 
 		$tn_ved_code = Y4YM_Options::settings_get(
-			'y4ym_tn_ved_code',
+			'y4ym_tn_ved_codes',
 			'disabled',
 			$this->get_feed_id(),
 			'y4ym'
 		);
 		if ( $tn_ved_code === 'enabled' ) {
 			$tag_value = $this->get_variable_product_post_meta( 'tn_ved_code' );
+
+			// если опции нет - пробуем скопировать из другого плагина
+			if ( empty( $tag_value ) ) {
+				$tag_value = get_post_meta( $this->get_product()->get_id(), '_ip2y_tn_ved_code', true );
+				if ( $tag_value !== '' ) {
+					update_post_meta( $this->get_product()->get_id(), '_yfym_tn_ved_code', $tag_value );
+				}
+			}
+
 			if ( ! empty( $tag_value ) ) {
 				$yml_rules = $this->get_feed_rules();
 				if ( $yml_rules === 'aliexpress' ) {

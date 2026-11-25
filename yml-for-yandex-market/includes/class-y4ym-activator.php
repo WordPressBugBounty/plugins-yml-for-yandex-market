@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      0.1.0
- * @version    5.5.1 (03-06-2026)
+ * @version    5.13.1 (25-11-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/includes
@@ -51,9 +51,11 @@ class Y4YM_Activator {
 			);
 		}
 
+		$suffix = wp_generate_password( 12, false ); // a-z, A-Z, 0-9
 		if ( is_multisite() ) {
 			add_blog_option( get_current_blog_id(), 'y4ym_version', Y4YM_PLUGIN_VERSION );
 			add_blog_option( get_current_blog_id(), 'y4ym_keeplogs', 'disabled' );
+			add_blog_option( get_current_blog_id(), 'y4ym_log_suffix', $suffix );
 			add_blog_option( get_current_blog_id(), 'y4ym_autoloader_classmap', [] );
 			add_blog_option( get_current_blog_id(), 'y4ym_plugin_notifications', 'enabled' );
 			add_blog_option( get_current_blog_id(), 'y4ym_feed_content', '' ); // kejo
@@ -65,6 +67,7 @@ class Y4YM_Activator {
 		} else {
 			add_option( 'y4ym_version', Y4YM_PLUGIN_VERSION, '', true ); // без автозагрузки
 			add_option( 'y4ym_keeplogs', 'disabled' );
+			add_option( 'y4ym_log_suffix', $suffix );
 			add_option( 'y4ym_autoloader_classmap', [] );
 			add_option( 'y4ym_plugin_notifications', 'enabled' );
 			add_option( 'y4ym_feed_content', '' ); // kejo

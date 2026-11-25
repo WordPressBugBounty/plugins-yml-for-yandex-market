@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      0.1.0
- * @version    5.12.0 (31-10-2026)
+ * @version    5.13.1 (25-11-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/includes/core
@@ -121,7 +121,7 @@ final class Y4YM_Error_Log {
 			if ( is_multisite() ) {
 				update_blog_option( get_current_blog_id(), 'y4ym_log_suffix', $suffix );
 			} else {
-				update_option( 'y4ym_log_suffix', $suffix, false ); // false = без автозагрузки
+				update_option( 'y4ym_log_suffix', $suffix );
 			}
 		}
 
@@ -277,7 +277,7 @@ final class Y4YM_Error_Log {
 	 * 
 	 * @return string
 	 */
-	protected static function get_array_as_string( $text, $new_line = PHP_EOL, $i = 0, $res = '' ) {
+	public static function get_array_as_string( $text, $new_line = PHP_EOL, $i = 0, $res = '' ) {
 
 		$tab = str_repeat( '---', $i );
 		if ( is_object( $text ) ) {

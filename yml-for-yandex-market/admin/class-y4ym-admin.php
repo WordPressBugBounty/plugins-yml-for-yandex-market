@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      0.1.0
- * @version    5.13.0 (17-11-2026)
+ * @version    5.13.1 (25-11-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/admin
@@ -967,7 +967,7 @@ class Y4YM_Admin {
 	 */
 	public function flag_save_if_empty( $save_if_empty, $args_arr ) {
 
-		if ( ! empty( $_GET ) && isset( $_GET['tab'] ) && $_GET['tab'] === 'tags_settings_tab' ) {
+		if ( ! empty( $_GET ) && isset( $_GET['tab'] ) && $_GET['tab'] === 'offer_data_tab' ) {
 			if ( $args_arr['opt_name'] === 'y4ym_params_arr'
 				|| $args_arr['opt_name'] === 'y4ym_consists_arr'
 				|| $args_arr['opt_name'] === 'y4ym_property_arr'
