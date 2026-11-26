@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      0.1.0
- * @version    5.6.0 (29-06-2026)
+ * @version    5.13.2 (26-11-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/includes/feeds/traits/simple
@@ -48,53 +48,52 @@ trait Y4YM_T_Simple_Get_Barcode {
 			$this->get_feed_id(),
 			'y4ym'
 		);
+
 		switch ( $y4ym_barcode ) {
-			// disabled, sku, post_meta, germanized, upc-ean-generator, ean-for-woocommerce, id
-			case "disabled": // выгружать штрихкод нет нужды		
+			// disabled, woocommerce, sku, post_meta, germanized, upc-ean-generator, ean-for-woocommerce, id
+			case "disabled": // выгружать штрихкод нет нужто	
+
 				break;
 			case "sku": // выгружать из артикула
 
 				$tag_value = $this->get_product()->get_sku();
 
 				break;
+			case "woocommerce":
+
+				$tag_value = $this->get_product()->get_global_unique_id();
+
+				break;
 			case "post_meta":
 
 				$barcode_post_meta_id = Y4YM_Options::settings_get(
 					'y4ym_barcode_post_meta',
-					false,
+					'',
 					$this->get_feed_id(),
 					'y4ym'
 				);
 				$barcode_post_meta_id = trim( $barcode_post_meta_id );
-				if ( get_post_meta( $this->get_product()->get_id(), $barcode_post_meta_id, true ) !== '' ) {
+				if ( ! empty( $barcode_post_meta_id ) ) {
 					$tag_value = get_post_meta( $this->get_product()->get_id(), $barcode_post_meta_id, true );
-				} else {
-					$tag_value = '';
 				}
 
 				break;
 			case "germanized":
 
 				if ( class_exists( 'WooCommerce_Germanized' ) ) {
-					if ( get_post_meta( $this->get_product()->get_id(), '_ts_gtin', true ) !== '' ) {
-						$tag_value = get_post_meta( $this->get_product()->get_id(), '_ts_gtin', true );
-					}
+					$tag_value = get_post_meta( $this->get_product()->get_id(), '_ts_gtin', true );
 				}
 
 				break;
 			case "upc-ean-generator":
 
-				if ( get_post_meta( $this->get_product()->get_id(), 'usbs_barcode_field', true ) !== '' ) {
-					$tag_value = get_post_meta( $this->get_product()->get_id(), 'usbs_barcode_field', true );
-				}
+				$tag_value = get_post_meta( $this->get_product()->get_id(), 'usbs_barcode_field', true );
 
 				break;
 			case "ean-for-woocommerce":
 
 				if ( class_exists( 'Alg_WC_EAN' ) ) {
-					if ( get_post_meta( $this->get_product()->get_id(), '_alg_ean', true ) !== '' ) {
-						$tag_value = get_post_meta( $this->get_product()->get_id(), '_alg_ean', true );
-					}
+					$tag_value = get_post_meta( $this->get_product()->get_id(), '_alg_ean', true );
 				}
 
 				break;
@@ -109,7 +108,7 @@ trait Y4YM_T_Simple_Get_Barcode {
 					],
 					$this->get_feed_id()
 				);
-				if ( $tag_value == '' ) {
+				if ( $tag_value === '' ) {
 					$tag_value = $this->get_simple_global_attribute_value( $y4ym_barcode );
 				}
 		}

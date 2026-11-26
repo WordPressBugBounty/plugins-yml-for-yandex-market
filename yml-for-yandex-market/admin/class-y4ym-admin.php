@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      0.1.0
- * @version    5.13.1 (25-11-2026)
+ * @version    5.13.2 (26-11-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/admin
@@ -447,6 +447,10 @@ class Y4YM_Admin {
 					if ( $_GET['action'] === 'delete' || $_GET['action2'] === 'delete' ) {
 						$this->delete_feed();
 					}
+
+					if ( $_GET['action'] === 'recreate_feed' || $_GET['action2'] === 'recreate_feed' ) {
+						$this->recreate_feed();
+					}
 				}
 			}
 		}
@@ -810,6 +814,73 @@ class Y4YM_Admin {
 			update_blog_option( get_current_blog_id(), 'y4ym_settings_arr', $settings_arr );
 		} else {
 			update_option( 'y4ym_settings_arr', $settings_arr );
+		}
+
+	}
+
+	/**
+	 * Recreate feed.
+	 * - Plans tasks for creating a feed;
+	 * - Print notice.
+	 *
+	 * @since 5.13.2
+	 * 
+	 * @return void
+	 */
+	private function recreate_feed() {
+
+		if ( is_multisite() ) {
+			$settings_arr = get_blog_option( get_current_blog_id(), 'y4ym_settings_arr', [] );
+		} else {
+			$settings_arr = get_option( 'y4ym_settings_arr', [] );
+		}
+
+		$checkbox_xml_file_arr = $_GET['checkbox_xml_file'];
+		$delay_second = 0;
+		for ( $i = 0; $i < count( $checkbox_xml_file_arr ); $i++ ) {
+
+			// защита от CVSS 6.8 уязвимостей
+			$raw_feed_id = $checkbox_xml_file_arr[ $i ] ?? '';
+			// Проверяем: только цифры
+			if ( ! ctype_digit( (string) $raw_feed_id ) ) {
+				// Логируем подозрительную попытку
+				Y4YM_Error_Log::record( 'SECURITY: Invalid feed_id detected: ' . $raw_feed_id );
+				continue; // ? возможно стоит делать return, а не шерстить цикл дальше
+			}
+			$feed_id_str = (string) $raw_feed_id;
+
+			if ( isset( $settings_arr[ $feed_id_str ] ) ) {
+				unset( $settings_arr[ $feed_id_str ] );
+				if ( is_multisite() ) {
+					delete_blog_option( get_current_blog_id(), 'y4ym_last_element_feed_' . $feed_id_str );
+				} else {
+					delete_option( 'y4ym_last_element_feed_' . $feed_id_str );
+				}
+			}
+
+			wp_clear_scheduled_hook( 'y4ym_cron_start_feed_creation', [ $feed_id_str ] );
+			wp_clear_scheduled_hook( 'y4ym_cron_sborki', [ $feed_id_str ] );
+
+			$planning_result = Y4YM_Cron_Manager::cron_starting_feed_creation_task_planning( $feed_id_str, $delay_second );
+			if ( true === $planning_result ) {
+				new Y4YM_Set_Admin_Notices(
+					sprintf( '%s %s %s ID = %s',
+						__( 'The task of creating the feed has been queued for completion', 'yml-for-yandex-market' ),
+						__( 'for', 'yml-for-yandex-market' ),
+						__( 'Feed', 'yml-for-yandex-market' ),
+						esc_html( $feed_id_str )
+					),
+					'success'
+				);
+				$delay_second += 5;
+			}
+
+			$url = sprintf(
+				'%s?page=yml-for-yandex-market',
+				admin_url()
+			);
+			wp_safe_redirect( $url );
+
 		}
 
 	}

@@ -329,7 +329,7 @@ class Y4YM_Feeds_List_Table extends WP_List_Table {
 			__( 'Feed', 'yml-for-yandex-market' ),
 			$item['feed_id'],
 			! empty( $feed_assignment ) ? ' - ' . $feed_assignment : '',
-			! empty( $feed_url ) ? urldecode( $feed_url ) : __( 'This feed has not been created yet', 'yml-for-yandex-market' ),
+			! empty( $feed_url ) ? urldecode( $feed_url ) : __( 'This feed has not been created yet', 'yml-for-yandex-market' )
 		);
 
 		$actions = [
@@ -350,7 +350,7 @@ class Y4YM_Feeds_List_Table extends WP_List_Table {
 			'view' => sprintf(
 				'<a href="%s" target="_blank">%s</a>',
 				esc_attr( urldecode( $item['feed_url'] ) ),
-				esc_html__( 'View', 'yml-for-yandex-market' )
+				esc_html__( 'View the feed', 'yml-for-yandex-market' )
 			),
 			'save' => sprintf(
 				'<a href="%s" download>%s</a>',
@@ -512,6 +512,7 @@ class Y4YM_Feeds_List_Table extends WP_List_Table {
 	public function get_bulk_actions() {
 
 		$actions = [
+			'recreate_feed' => __( 'Recreate feed', 'yml-for-yandex-market' ),
 			'delete' => __( 'Delete', 'yml-for-yandex-market' )
 		];
 		return $actions;

@@ -4,7 +4,7 @@ Donate link: https://pay.cloudtips.ru/p/45d8ff3f
 Tags: yml, yandex, market, export, woocommerce
 Requires at least: 5.9
 Tested up to: 7.1
-Stable tag: 5.13.1
+Stable tag: 5.13.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,17 +80,22 @@ After 1-7 minutes (depending on the number of products), the feed will be genera
 
 == Changelog ==
 
-= 5.13.1 ==
+= 5.13.2 =
+*Release Date 26-11-2026*
+
+* Fixed bugs.
+
+= 5.13.1 =
 *Release Date 25-11-2026*
 
 * Fixed bugs.
 
-= 5.13.0 ==
+= 5.13.0 =
 *Release Date 17-11-2026*
 
 * Fixed bugs.
 
-= 5.12.0 ==
+= 5.12.0 =
 *Release Date 31-10-2026*
 
 * Fixed a security bug.
@@ -337,7 +342,7 @@ After 1-7 minutes (depending on the number of products), the feed will be genera
 
 == Upgrade Notice ==
 
-= 5.13.1 ==
-*Release Date 25-11-2026*
+= 5.13.2 =
+*Release Date 26-11-2026*
 
 * Fixed bugs.

@@ -13,7 +13,7 @@
  * timestamps), while public ones are displayed in the settings form.
  *
  * @since      0.1.0
- * @version    5.13.0 (17-11-2026)
+ * @version    5.13.2 (26-11-2026)
  * @package    Y4YM
  * @subpackage Y4YM/includes/core
  * 
@@ -1641,13 +1641,12 @@ $data_arr = [
 			'key_value_arr' => [
 				[ 'value' => 'disabled', 'text' => __( 'Disabled', 'yml-for-yandex-market' ) ],
 				[ 'value' => 'sku', 'text' => __( 'Substitute from SKU', 'yml-for-yandex-market' ) ],
+				[
+					'value' => 'woocommerce',
+					'text' => __( 'Substitute from', 'yml-for-yandex-market' ) . ' WooCommerce'
+				],
 				[ 'value' => 'products_id', 'text' => __( 'Add from products ID', 'yml-for-yandex-market' ) ],
 				[ 'value' => 'post_meta', 'text' => __( 'Substitute from post meta', 'yml-for-yandex-market' ) ]
-				// ,
-				// [ 
-				//	'value' => 'germanized',
-				//	'text' => __( 'Substitute from', 'yml-for-yandex-market' ) . 'WooCommerce Germanized'
-				// ]
 			],
 			'tag_name' => 'sku_code'
 		]
@@ -2520,6 +2519,10 @@ $data_arr = [
 			'key_value_arr' => [
 				[ 'value' => 'disabled', 'text' => __( 'Disabled', 'yml-for-yandex-market' ) ],
 				[ 'value' => 'sku', 'text' => __( 'Substitute from SKU', 'yml-for-yandex-market' ) ],
+				[
+					'value' => 'woocommerce',
+					'text' => __( 'Substitute from', 'yml-for-yandex-market' ) . ' WooCommerce'
+				],
 				[ 'value' => 'post_meta', 'text' => __( 'Substitute from post meta', 'yml-for-yandex-market' ) ],
 				[
 					'value' => 'upc-ean-generator',

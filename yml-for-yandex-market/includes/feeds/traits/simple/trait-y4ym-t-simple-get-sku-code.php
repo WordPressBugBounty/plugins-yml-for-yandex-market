@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      5.0.2
- * @version    5.8.1 (08-09-2026)
+ * @version    5.13.2 (26-11-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/includes/feeds/traits/simple
@@ -39,6 +39,8 @@ trait Y4YM_T_Simple_Get_Sku_Code {
 	 */
 	public function get_sku_code( $tag_name = 'sku_code', $result_xml = '' ) {
 
+		$tag_value = '';
+
 		$sku_code = Y4YM_Options::settings_get(
 			'y4ym_sku_code',
 			'disabled',
@@ -50,28 +52,37 @@ trait Y4YM_T_Simple_Get_Sku_Code {
 		}
 		switch ( $sku_code ) {
 			case "sku": // выгружать из артикула
+
 				$tag_value = $this->get_product()->get_sku();
-				if ( empty( $tag_value ) ) {
-					$tag_value = $this->get_product()->get_sku();
-				}
+
 				break;
-			case "products_id": // выгружать из id вариации
+			case "woocommerce":
+
+				$tag_value = $this->get_product()->get_global_unique_id();
+
+				break;
+			case "products_id": // выгружать из id
+
 				$tag_value = $this->get_product()->get_id();
+
 				break;
 			case "post_meta":
+
 				$sku_code_post_meta = Y4YM_Options::settings_get(
 					'y4ym_sku_code_post_meta',
 					'',
 					$this->get_feed_id(),
 					'y4ym'
 				);
-				if ( get_post_meta( $this->get_product()->get_id(), $sku_code_post_meta, true ) == '' ) {
+				if ( empty( $sku_code_post_meta ) ) {
 					$tag_value = '';
 				} else {
 					$tag_value = get_post_meta( $this->get_product()->get_id(), $sku_code_post_meta, true );
 				}
+
 				break;
 			default:
+
 				$tag_value = apply_filters(
 					'y4ym_f_simple_tag_value_switch_sku_code',
 					'',
@@ -85,8 +96,7 @@ trait Y4YM_T_Simple_Get_Sku_Code {
 			// 	$tag_value = $this->get_simple_global_attribute_value( $sku_code );
 			// }
 		}
-		// ! обернул $tag_value в htmlspecialchars т.к у нас могут быть амперсанды
-		$result_xml = $this->get_simple_tag( $tag_name, htmlspecialchars( $tag_value ) );
+		$result_xml = $this->get_simple_tag( $tag_name, htmlspecialchars( $tag_value, ENT_QUOTES, 'UTF-8' ) );
 		return $result_xml;
 
 	}
