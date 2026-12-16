@@ -17,7 +17,7 @@
  * Requires Plugins:        woocommerce
  * Plugin URI:              https://wordpress.org/plugins/yml-for-yandex-market/
  * Description:             Creates a YML-feed to upload to Yandex Market and not only
- * Version:                 5.13.2
+ * Version:                 5.14.0
  * Requires at least:       5.9
  * Requires PHP:            7.4.0
  * Author:                  Maxim Glazunov
@@ -28,7 +28,7 @@
  * Domain Path:             /languages
  * Tags:                    yml, yandex, market, export, woocommerce
  * WC requires at least:    3.0.0
- * WC tested up to:         11.3.1
+ * WC tested up to:         11.3.2
  */
 
 // If this file is called directly, abort.
@@ -312,7 +312,7 @@ function y4ym_plugin_database_upd( $old_version ) {
 
 		$old_log_file = trailingslashit( Y4YM_PLUGIN_UPLOADS_DIR_PATH ) . 'yml-for-yandex-market.log';
 		if ( file_exists( $old_log_file ) ) {
-			@unlink( $old_log_file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_unlink -- removing a legacy debug log; WP_Filesystem is not worth a require for this
+			wp_delete_file( $old_log_file ); // удаляем старый лог отладки
 		}
 	}
 
@@ -489,7 +489,7 @@ if ( false === $not_run ) {
 	 * Start at version 0.1.0 and use SemVer - https://semver.org
 	 * Rename this for your plugin and update it as you release new versions.
 	 */
-	define( 'Y4YM_PLUGIN_VERSION', '5.13.2' );
+	define( 'Y4YM_PLUGIN_VERSION', '5.14.0' );
 
 	$upload_dir = wp_get_upload_dir();
 	// http://site.ru/wp-content/uploads
@@ -583,6 +583,10 @@ if ( false === $not_run ) {
 	if ( version_compare( $y4ym_v, Y4YM_PLUGIN_VERSION, '<' ) ) {
 		y4ym_plugin_database_upd( $y4ym_v );
 	}
+
+	// таблица отчётов: создаётся/обновляется по версии своей схемы, а в админке и CRON заодно проверяется,
+	// что она на месте (её может не стать после восстановления из неполного бэкапа или переезда)
+	Y4YM_Reports::maybe_create_table();
 
 	if ( class_exists( 'YmlforYandexMarketPro' ) ) {
 		$msg = sprintf(

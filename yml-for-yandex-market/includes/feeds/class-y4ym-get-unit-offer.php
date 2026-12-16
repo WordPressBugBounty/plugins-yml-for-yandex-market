@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      0.1.0
- * @version    5.8.0 (31-08-2026)
+ * @version    5.14.0 (15-12-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/includes/feeds
@@ -85,6 +85,12 @@ abstract class Y4YM_Get_Unit_Offer {
 	 * @var mixed
 	 */
 	protected $do_empty_product_xml = false;
+
+	/**
+	 * The reasons of skipping as plain texts (see `get_skip_reason_texts`).
+	 * @var array
+	 */
+	protected $skip_reason_texts = [];
 
 	/**
 	 * Constructor.
@@ -205,6 +211,25 @@ abstract class Y4YM_Get_Unit_Offer {
 		$this->set_skip_reasons_arr( $reason_string );
 		Y4YM_Error_Log::record( $reason_string );
 
+		// та же причина, но без служебной обвязки - для страницы «Отчёты» (строка выше не меняется)
+		$reason_text = is_scalar( $reason['reason'] ) ? trim( (string) $reason['reason'] ) : '';
+		if ( '' === $reason_text || '1' === $reason_text ) {
+			// фильтр пропуска вернул `true` вместо текста причины
+			$reason_text = __( 'Skipped by a filter', 'yml-for-yandex-market' );
+		}
+		$this->skip_reason_texts[] = $reason_text;
+
+	}
+
+	/**
+	 * The reasons of skipping as texts for a person, without the feed, the file and the line.
+	 *
+	 * The same reasons as in `get_skip_reasons_arr`, which keeps the full strings for the log and the debug page.
+	 *
+	 * @return array
+	 */
+	public function get_skip_reason_texts() {
+		return $this->skip_reason_texts;
 	}
 
 	/**

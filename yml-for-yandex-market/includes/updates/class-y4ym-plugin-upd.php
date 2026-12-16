@@ -413,6 +413,7 @@ final class Y4YM_Plugin_Upd {
 					$this->list_plugin_names[ $this->get_pref()]['name'],
 					__( 'License expires in', 'yml-for-yandex-market' ),
 					sprintf(
+						/* translators: %s: number of days until the license expires */
 						_n( '%s day', '%s days', $remaining_days, 'yml-for-yandex-market' ),
 						$remaining_days
 					),

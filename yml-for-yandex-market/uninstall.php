@@ -21,7 +21,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      0.1.0
- * @version    5.12.0 (31-10-2026)
+ * @version    5.14.0 (15-12-2026)
  *
  * @package    Y4YM
  */
@@ -76,4 +76,12 @@ if ( is_multisite() ) {
 	delete_option( 'y4ym_settings_arr' );
 	delete_option( 'y4ym_last_feed_id' );
 }
+
+// таблица отчётов (см. Y4YM_Reports) и служебные флаги её состояния
+global $wpdb;
+$wpdb->query( 'DROP TABLE IF EXISTS `' . $wpdb->prefix . 'y4ym_reports`' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared -- the table name is built from $wpdb->prefix
+delete_option( 'y4ym_reports_db_version' );
+delete_transient( 'y4ym_reports_table_ok' );
+delete_transient( 'y4ym_reports_table_retry' );
+
 wp_cache_flush();

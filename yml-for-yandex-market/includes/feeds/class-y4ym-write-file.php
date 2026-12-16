@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      0.1.0
- * @version    5.11.0 (29-10-2026)
+ * @version    5.14.0 (15-12-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/includes/feeds
@@ -58,10 +58,35 @@ final class Y4YM_Write_File {
 	public function __construct( $xml_string, $file_name, $feed_id, $action = 'create', $tmp_dir_name = Y4YM_PLUGIN_UPLOADS_DIR_PATH, $trim = 'yes' ) {
 
 		$this->xml_string = $xml_string;
+		$this->tmp_file_path = false;
+
+		// Path traversal protection: the feed ID must be a number and the file name must not contain
+		// any directory separators or `..` sequences.
+		$feed_id = (string) $feed_id;
+		$file_name = (string) $file_name;
+		if ( ! ctype_digit( $feed_id )
+			|| '' === $file_name
+			|| $file_name !== basename( str_replace( '\\', '/', $file_name ) )
+			|| false !== strpos( $file_name, '..' )
+			|| false !== strpos( $file_name, "\0" )
+		) {
+			$msg_for_log = sprintf(
+				'SECURITY: Y4YM_Write_File : Invalid feed_id "%s" or file name "%s" was rejected; Line: %s',
+				$feed_id,
+				$file_name,
+				__LINE__
+			);
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Intentional: plugin diagnostics must reach the server log even if the plugin logger itself fails.
+			error_log( $msg_for_log, 0 );
+			Y4YM_Error_Log::record( $msg_for_log );
+			return;
+		}
+
 		$tmp_file_path = sprintf( '%1$s/feed%2$s/%3$s', $tmp_dir_name, $feed_id, $file_name );
 
 		$feed_folder = sprintf( '%1$s/feed%2$s', $tmp_dir_name, $feed_id );
 		if ( ! wp_mkdir_p( $feed_folder ) ) {
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Intentional: plugin diagnostics must reach the server log even if the plugin logger itself fails.
 			error_log(
 				sprintf( 'ERROR: Y4YM_Write_File : I can\'t create a folder "%s"; Line: %s',
 					$feed_folder,
@@ -111,6 +136,7 @@ final class Y4YM_Write_File {
 				$error_msg,
 				__LINE__
 			);
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Intentional: plugin diagnostics must reach the server log even if the plugin logger itself fails.
 			error_log( $msg_for_log, 0 );
 			Y4YM_Error_Log::record( $msg_for_log );
 			return;
@@ -128,6 +154,7 @@ final class Y4YM_Write_File {
 				$error_msg,
 				__LINE__
 			);
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Intentional: plugin diagnostics must reach the server log even if the plugin logger itself fails.
 			error_log( $msg_for_log, 0 );
 			Y4YM_Error_Log::record( $msg_for_log );
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Closing the handle opened by fopen() above to release the OS lock; no WP_Filesystem equivalent exists.
@@ -150,6 +177,7 @@ final class Y4YM_Write_File {
 				$error_msg,
 				__LINE__
 			);
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Intentional: plugin diagnostics must reach the server log even if the plugin logger itself fails.
 			error_log( $msg_for_log, 0 );
 			flock( $fp, LOCK_UN ); // Освобождаем блокировку
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Closing the handle opened by fopen() above to release the OS lock; no WP_Filesystem equivalent exists.
@@ -195,6 +223,7 @@ final class Y4YM_Write_File {
 			);
 
 			// Логируем ошибку в системный лог WordPress или PHP
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Intentional: plugin diagnostics must reach the server log even if the plugin logger itself fails.
 			error_log( $error_message );
 
 			$this->result = false;

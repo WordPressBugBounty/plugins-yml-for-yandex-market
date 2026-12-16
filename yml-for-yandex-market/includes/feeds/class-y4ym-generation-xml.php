@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      0.1.0
- * @version    5.10.0 (08-10-2026)
+ * @version    5.14.0 (15-12-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/includes/feeds
@@ -56,6 +56,12 @@ class Y4YM_Generation_XML {
 	 * @var bool
 	 */
 	private $filesystem_initialized = false;
+
+	/**
+	 * The errors of the last failed `check_xml_fragment` (for the reports).
+	 * @var array
+	 */
+	protected $last_xml_errors = [];
 
 	/**
 	 * Starts feed generation.
@@ -197,6 +203,15 @@ class Y4YM_Generation_XML {
 					__( 'Line', 'yml-for-yandex-market' ),
 					__LINE__
 				) );
+
+				// новый номер сборки: по нему в конце убираются из отчётов товары, ушедшие из фида
+				Y4YM_Options::settings_update(
+					'y4ym_reports_run_id',
+					(string) time(),
+					'no',
+					$this->get_feed_id(),
+					'y4ym'
+				);
 
 				// обнуляем счётчик обработанных элементов фида
 				Y4YM_Options::update(
@@ -463,6 +478,7 @@ class Y4YM_Generation_XML {
 							$this->get_feed_id(),
 							'append'
 						);
+						$result_get_unit_obj->save_items( $this->get_run_id() ); // отчёты: что товар дал в фид
 
 						$time_end = time();
 						$time = $time_end - $time_start;
@@ -535,6 +551,11 @@ class Y4YM_Generation_XML {
 						__LINE__
 					)
 				);
+				// все товары пройдены: товары, которых в этой сборке не было, ушли из фида - убираем их из отчётов
+				if ( $this->get_run_id() > 0 ) {
+					Y4YM_Reports::purge_stale( $this->get_feed_id(), $this->get_run_id() );
+				}
+
 				$result_xml = $this->get_feed_footer( 'run(); case 3; line ' . __LINE__ );
 				// обновляем временный файл фида
 				if ( is_multisite() ) {
@@ -968,11 +989,20 @@ class Y4YM_Generation_XML {
 			$filename = sprintf( '%s/%s.tmp', $name_dir, $product_id );
 
 			if ( ! file_exists( $filename ) || ! is_readable( $filename ) ) {
-				continue; // Пропускаем отсутствующие файлы без ошибок
+				// в лог не пишем, но в отчётах товар, который должен был попасть в фид, помечаем ошибкой
+				Y4YM_Reports::mark_error( $this->get_feed_id(), $product_id, [
+					__( 'The cache file of the product was not found, the product is not in the feed', 'yml-for-yandex-market' ),
+					basename( $filename )
+				] );
+				continue;
 			}
 
 			$offer_xml = @file_get_contents( $filename );
 			if ( false === $offer_xml ) {
+				Y4YM_Reports::mark_error( $this->get_feed_id(), $product_id, [
+					__( 'The cache file of the product could not be read, the product is not in the feed', 'yml-for-yandex-market' ),
+					basename( $filename )
+				] );
 				Y4YM_Error_Log::record( sprintf( 'FEED #%1$s; ERROR: %2$s {%3$s}; %4$s: %5$s; %6$s: %7$s',
 					$this->get_feed_id(),
 					__( 'Error reading the file', 'yml-for-yandex-market' ),
@@ -994,6 +1024,10 @@ class Y4YM_Generation_XML {
 			if ( $product_id > 0 ) {
 
 				if ( $this->check_xml_fragment( $offer_xml, $filename ) === 'not_valid' ) {
+					Y4YM_Reports::mark_error( $this->get_feed_id(), $product_id, array_merge(
+						[ __( 'The XML code of the product is not valid, the product is excluded from the feed', 'yml-for-yandex-market' ) ],
+						$this->last_xml_errors
+					) );
 					continue;
 				}
 
@@ -1051,7 +1085,17 @@ class Y4YM_Generation_XML {
 			}
 		} catch (\Exception $e) {
 			$errors_list = '';
+			$this->last_xml_errors = [];
 			foreach ( libxml_get_errors() as $error ) {
+				// для отчётов; строка и колонка - внутри фрагмента товара (с учётом обёртки `<wrapper>`)
+				$this->last_xml_errors[] = sprintf(
+					'%1$s: %2$s, %3$s: %4$s - %5$s',
+					__( 'Line', 'yml-for-yandex-market' ),
+					$error->line,
+					__( 'Column', 'yml-for-yandex-market' ),
+					$error->column,
+					trim( $error->message )
+				);
 				$errors_list .= sprintf(
 					'%1$s: %2$s, %3$s: %4$s - %5$s',
 					__( 'Line', 'yml-for-yandex-market' ),
@@ -1401,6 +1445,17 @@ class Y4YM_Generation_XML {
 	 */
 	protected function get_status_sborki() {
 		return $this->status_sborki;
+	}
+
+	/**
+	 * The number of the current build of the feed (for the reports, see `Y4YM_Reports`).
+	 *
+	 * @return int `0` if the feed has not been built since the reports appeared.
+	 */
+	public function get_run_id() {
+
+		return (int) Y4YM_Options::settings_get( 'y4ym_reports_run_id', 0, $this->get_feed_id(), 'y4ym' );
+
 	}
 
 	/**

@@ -1,5 +1,6 @@
 /**
  * All of the CSS for your admin-specific functionality should be included in this file.
+ * Version: 5.14.0 (15-12-2026)
  */
 .y4ym_bold {
     font-weight: 700;
@@ -195,5 +196,66 @@ input.pw {
         background-color: #B91C1C;
         color: #fff;
         box-shadow: none;
+    }
+}
+
+/* === Страница «Отчёты» === */
+
+/* Пропущен настройками или фильтром — оранжевый */
+.y4ym-badge--skipped {
+    background-color: #FFEDD5;
+    color: #C2410C;
+}
+
+/* Ошибка плагина — красный, без пульсации: таких строк в списке может быть много */
+.y4ym-badge--error {
+    background-color: #FECACA;
+    color: #B91C1C;
+}
+
+.y4ym-reports-summary {
+    padding: 4px 16px;
+    margin: 12px 0;
+}
+
+.y4ym-reports-summary ul {
+    margin: 0 0 8px 18px;
+    list-style: disc;
+}
+
+.y4ym-reports-summary__errors {
+    color: #B91C1C;
+    font-weight: 600;
+}
+
+.y4ym-report-reasons {
+    margin: 6px 0 0 18px;
+    list-style: disc;
+    color: #50575e;
+}
+
+.y4ym-report-reasons li {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#y4ym-reports-form .column-col_built_at {
+    width: 16%;
+}
+
+#y4ym-reports-form .column-col_product {
+    width: 35%;
+}
+
+@media (prefers-color-scheme: dark) {
+
+    .y4ym-badge--skipped {
+        background-color: #C2410C;
+        color: #fff;
+    }
+
+    .y4ym-badge--error {
+        background-color: #B91C1C;
+        color: #fff;
     }
 }

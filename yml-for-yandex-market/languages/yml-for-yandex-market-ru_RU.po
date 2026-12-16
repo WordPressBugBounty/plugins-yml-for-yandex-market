@@ -4356,3 +4356,139 @@ msgstr ""
 
 #~ msgid "Container Yandex Maps"
 #~ msgstr "Блок Yandex Maps"
+
+#: admin/partials/reports-page
+msgid "Skipped by a filter"
+msgstr "Пропущен фильтром"
+
+#: admin/partials/reports-page
+msgid "The offer was not created"
+msgstr "Предложение не создано"
+
+#: admin/partials/reports-page
+msgid "WooCommerce does not offer this variation for sale (no price, disabled, or out of stock and hidden)"
+msgstr "WooCommerce не предлагает эту вариацию к продаже (нет цены, отключена или нет в наличии и скрыта)"
+
+#: admin/partials/reports-page
+msgid "The variable product has no variations"
+msgstr "У вариативного товара нет вариаций"
+
+#: admin/partials/reports-page
+msgid "The cache file of the product was not found, the product is not in the feed"
+msgstr "Кэш-файл товара не найден, товар не попал в фид"
+
+#: admin/partials/reports-page
+msgid "The cache file of the product could not be read, the product is not in the feed"
+msgstr "Не удалось прочитать кэш-файл товара, товар не попал в фид"
+
+#: admin/partials/reports-page
+msgid "The XML code of the product is not valid, the product is excluded from the feed"
+msgstr "XML-код товара невалиден, товар исключён из фида"
+
+#: admin/partials/reports-page
+msgid "Reports"
+msgstr "Отчёты"
+
+#: admin/partials/reports-page
+msgid "You do not have permission to access this page"
+msgstr "У вас нет прав на доступ к этой странице"
+
+#: admin/partials/reports-page
+msgid "Product"
+msgstr "Товар"
+
+#: admin/partials/reports-page
+msgid "Result"
+msgstr "Результат"
+
+#: admin/partials/reports-page
+msgid "Checked"
+msgstr "Проверен"
+
+#: admin/partials/reports-page
+msgid "All"
+msgstr "Все"
+
+#: admin/partials/reports-page
+msgid "In the feed"
+msgstr "В фиде"
+
+#: admin/partials/reports-page
+msgid "Skipped"
+msgstr "Пропущен"
+
+#: admin/partials/reports-page
+msgid "Errors"
+msgstr "Ошибки"
+
+#: admin/partials/reports-page
+msgid "Any reason"
+msgstr "Любая причина"
+
+#: admin/partials/reports-page
+msgid "Product, ID or text of the reason"
+msgstr "Товар, ID или текст причины"
+
+#: admin/partials/reports-page
+msgid "Filter"
+msgstr "Фильтр"
+
+#: admin/partials/reports-page
+msgid "Deleted product"
+msgstr "Удалённый товар"
+
+#: admin/partials/reports-page
+msgid "variation"
+msgstr "вариация"
+
+#: admin/partials/reports-page
+msgid "Error"
+msgstr "Ошибка"
+
+#: admin/partials/reports-page
+msgid "Nothing found"
+msgstr "Ничего не найдено"
+
+#: admin/partials/reports-page
+msgid "No data yet. The report is filled in when the feed is built"
+msgstr "Данных пока нет. Отчёт заполняется во время сборки фида"
+
+#: admin/partials/reports-page
+msgid "There are no feeds yet"
+msgstr "Фидов пока нет"
+
+#: admin/partials/reports-page
+msgid "Create a feed"
+msgstr "Создать фид"
+
+#: admin/partials/reports-page
+msgid "The result of the last build of the feed: which products got into the feed, why the others were skipped and what went wrong"
+msgstr "Результат последней сборки фида: какие товары попали в фид, почему остальные пропущены и что пошло не так"
+
+#: admin/partials/reports-page
+msgid "The feed is being built right now. The report will be complete when the build is finished"
+msgstr "Фид сейчас собирается. Отчёт будет полным после завершения сборки"
+
+#: admin/partials/reports-page
+msgid "Last build"
+msgstr "Последняя сборка"
+
+#: admin/partials/reports-page
+msgid "skipped"
+msgstr "пропущено"
+
+#: admin/partials/reports-page
+msgid "errors"
+msgstr "ошибок"
+
+#: admin/partials/reports-page
+msgid "Why the products were not included in the feed"
+msgstr "Почему товары не попали в фид"
+
+#: admin/partials/reports-page
+msgid "Products that do not take part in the build are not included in the report: unpublished ones and products from the categories excluded in the feed settings"
+msgstr "В отчёт не попадают товары, которые не участвуют в сборке: неопубликованные и из категорий, исключённых в настройках фида"
+
+#: admin/partials/reports-page
+msgid "If a product is not published or its category is excluded from the feed, it does not take part in the build and is not included in the report"
+msgstr "Если товар не опубликован или его категория исключена из фида, он не участвует в сборке и в отчёт не попадает"

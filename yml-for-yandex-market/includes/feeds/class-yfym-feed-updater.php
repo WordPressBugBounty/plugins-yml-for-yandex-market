@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      0.1.0
- * @version    5.6.1 (15-07-2026)
+ * @version    5.14.0 (15-12-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/includes/feeds
@@ -40,6 +40,10 @@ class Y4YM_Feed_Updater {
 		for ( $i = 0; $i < count( $settings_arr_keys_arr ); $i++ ) {
 
 			$feed_id = (string) $settings_arr_keys_arr[ $i ]; // ! для правильности работы важен тип string
+			if ( ! ctype_digit( $feed_id ) ) {
+				// Feed IDs are always integers. Skip corrupted/malicious keys (path traversal protection).
+				continue;
+			}
 			$run_cron = Y4YM_Options::settings_get(
 				'y4ym_run_cron',
 				'disabled',
@@ -86,6 +90,10 @@ class Y4YM_Feed_Updater {
 					$result_xml,
 					sprintf( '%s.tmp', $post_id ),
 					$feed_id
+				);
+				// отчёты: результат этого товара - под номером текущей сборки фида
+				$result_get_unit_obj->save_items(
+					(int) Y4YM_Options::settings_get( 'y4ym_reports_run_id', 0, $feed_id, 'y4ym' )
 				);
 			}
 
@@ -140,6 +148,10 @@ class Y4YM_Feed_Updater {
 		for ( $i = 0; $i < count( $settings_arr_keys_arr ); $i++ ) {
 
 			$feed_id = (string) $settings_arr_keys_arr[ $i ]; // ! для правильности работы важен тип string
+			if ( ! ctype_digit( $feed_id ) ) {
+				// Feed IDs are always integers. Skip corrupted/malicious keys (path traversal protection).
+				continue;
+			}
 			$run_cron = Y4YM_Options::settings_get(
 				'y4ym_run_cron',
 				'disabled',

@@ -139,6 +139,13 @@ $data_arr = [
 		'type' => 'auto',
 		'tab' => 'none'
 	],
+	[  // номер последней сборки - для отчётов (Y4YM_Reports)
+		'opt_name' => 'y4ym_reports_run_id',
+		'def_val' => '0',
+		'mark' => 'private',
+		'type' => 'auto',
+		'tab' => 'none'
+	],
 	[
 		'opt_name' => 'y4ym_feed_url', // https://site.ru/wp-content/uploads/feed-yml-0.xml
 		'def_val' => '',

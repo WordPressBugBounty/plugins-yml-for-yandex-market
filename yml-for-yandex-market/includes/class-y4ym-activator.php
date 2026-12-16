@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      0.1.0
- * @version    5.13.1 (25-11-2026)
+ * @version    5.14.0 (15-12-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/includes
@@ -76,6 +76,10 @@ class Y4YM_Activator {
 			add_option( 'y4ym_last_feed_id', '0' );
 			// * в процессе работы плагина будут созданы опции типа `y4ym_last_element_feed_{1}`
 		}
+
+		// таблица отчётов (что каждый товар дал в фид и почему пропущен)
+		Y4YM_Reports::create_table();
+
 	}
 
 }

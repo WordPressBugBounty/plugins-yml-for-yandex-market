@@ -293,6 +293,9 @@ class Y4YM {
 		// Разрешим загрузку xml и csv файлов
 		$this->loader->add_action( 'upload_mimes', $mime_types, 'add_mime_types' );
 
+		// удалённый товар или вариация уходит и из отчётов
+		$this->loader->add_action( 'deleted_post', 'Y4YM_Reports', 'on_post_deleted', 10, 2 );
+
 	}
 
 	/**

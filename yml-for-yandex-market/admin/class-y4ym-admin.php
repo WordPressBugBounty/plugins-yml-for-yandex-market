@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      0.1.0
- * @version    5.13.2 (26-11-2026)
+ * @version    5.14.0 (15-12-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/admin
@@ -345,6 +345,15 @@ class Y4YM_Admin {
 
 		add_submenu_page(
 			$this->plugin_name,
+			__( 'Reports', 'yml-for-yandex-market' ),
+			__( 'Reports', 'yml-for-yandex-market' ),
+			'manage_woocommerce',
+			$this->plugin_name . '-reports',
+			[ $this, 'display_plugin_reports_page' ]
+		);
+
+		add_submenu_page(
+			$this->plugin_name,
 			__( 'Debug page', 'yml-for-yandex-market' ),
 			__( 'Debug page', 'yml-for-yandex-market' ),
 			'manage_woocommerce',
@@ -381,6 +390,22 @@ class Y4YM_Admin {
 		include_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/partials/settings-page/class-y4ym-settigs-page.php';
 		$settings_page = new Y4YM_Settings_Page();
 		$settings_page->render();
+
+	}
+
+	/**
+	 * Render the Reports page: the result of the last build of the feed (what every product gave to the feed,
+	 * why it was skipped and what went wrong).
+	 *
+	 * @since 5.14.0
+	 *
+	 * @return void
+	 */
+	public function display_plugin_reports_page() {
+
+		include_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/partials/reports-page/class-y4ym-reports-page.php';
+		$reports_page = new Y4YM_Reports_Page();
+		$reports_page->render();
 
 	}
 
@@ -605,7 +630,23 @@ class Y4YM_Admin {
 	 */
 	private function save_plugin_option() {
 
-		$feed_id = sanitize_text_field( $_POST['y4ym_feed_id_for_save'] );
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+
+		$feed_id = isset( $_POST['y4ym_feed_id_for_save'] )
+			? sanitize_text_field( wp_unslash( $_POST['y4ym_feed_id_for_save'] ) )
+			: '';
+		// Feed IDs are always positive integers. Anything else (e.g. `1/../../..`) is a path traversal attempt,
+		// since the feed ID is later used as a part of a file system path.
+		if ( ! ctype_digit( $feed_id ) ) {
+			Y4YM_Error_Log::record( 'SECURITY: Invalid feed_id detected: ' . $feed_id );
+			new Y4YM_Set_Admin_Notices(
+				__( 'Invalid feed ID', 'yml-for-yandex-market' ),
+				'error'
+			);
+			return;
+		}
 		Y4YM_Options::settings_update(
 			'y4ym_date_save_set',
 			current_time( 'timestamp', 1 ),
@@ -787,6 +828,7 @@ class Y4YM_Admin {
 			$feed_id_str = (string) $raw_feed_id;
 
 			y4ym_remove_directory( Y4YM_PLUGIN_UPLOADS_DIR_PATH . '/feed' . $feed_id_str );
+			Y4YM_Reports::delete_feed( $feed_id_str );
 
 			if ( isset( $settings_arr[ $feed_id_str ] ) ) {
 				unset( $settings_arr[ $feed_id_str ] );
