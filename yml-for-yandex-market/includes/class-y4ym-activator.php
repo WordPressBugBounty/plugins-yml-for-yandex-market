@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      0.1.0
- * @version    5.14.0 (15-12-2026)
+ * @version    5.14.1 (17-12-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/includes
@@ -51,7 +51,11 @@ class Y4YM_Activator {
 			);
 		}
 
-		$suffix = wp_generate_password( 12, false ); // a-z, A-Z, 0-9
+		if ( function_exists( 'wp_generate_password' ) ) {
+			$suffix = wp_generate_password( 12, false ); // только a-z, A-Z, 0-9
+		} else {
+			$suffix = bin2hex( random_bytes( 6 ) ); // 12 символов (hex)
+		}
 		if ( is_multisite() ) {
 			add_blog_option( get_current_blog_id(), 'y4ym_version', Y4YM_PLUGIN_VERSION );
 			add_blog_option( get_current_blog_id(), 'y4ym_keeplogs', 'disabled' );

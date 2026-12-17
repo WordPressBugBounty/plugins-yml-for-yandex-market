@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      5.0.18
- * @version    5.8.1 (08-09-2026)
+ * @version    5.14.1 (17-12-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/includes/feeds/traits/variable
@@ -25,7 +25,7 @@
  *             methods:     get_product
  *                          get_offer
  *                          get_feed_id
- *             functions:   
+ *             functions:   y4ym_get_nested_tag
  */
 trait Y4YM_T_Variable_Get_Okpd2 {
 
@@ -51,7 +51,7 @@ trait Y4YM_T_Variable_Get_Okpd2 {
 		if ( $okpd2 === 'enabled' ) {
 			$tag_value = $this->get_variable_product_post_meta( 'okpd2' );
 			if ( ! empty( $tag_value ) ) {
-				$result_xml = get_nested_tag( $wrapper_tag_name, 'okpd2', $tag_value );
+				$result_xml = y4ym_get_nested_tag( $wrapper_tag_name, 'okpd2', $tag_value );
 			}
 		}
 		$result_xml = apply_filters(

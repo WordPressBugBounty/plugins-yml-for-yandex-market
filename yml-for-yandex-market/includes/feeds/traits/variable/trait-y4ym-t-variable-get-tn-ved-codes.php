@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      0.1.0
- * @version    5.13.1 (25-11-2026)
+ * @version    5.14.1 (17-12-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/includes/feeds/traits/variable
@@ -26,7 +26,7 @@
  *                          get_offer
  *                          get_feed_id
  *                          get_feed_rules
- *             functions:   get_nested_tag
+ *             functions:   y4ym_get_nested_tag
  */
 trait Y4YM_T_Variable_Get_Tn_Ved_Codes {
 
@@ -64,7 +64,7 @@ trait Y4YM_T_Variable_Get_Tn_Ved_Codes {
 				if ( $yml_rules === 'aliexpress' ) {
 					$result_xml = $this->get_variable_tag( 'tnved', $tag_value );
 				} else {
-					$result_xml = get_nested_tag( $wrapper_tag_name, 'tn-ved-code', $tag_value );
+					$result_xml = y4ym_get_nested_tag( $wrapper_tag_name, 'tn-ved-code', $tag_value );
 				}
 			}
 		}

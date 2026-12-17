@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      5.9.0
- * @version    5.9.0 (22-09-2026)
+ * @version    5.14.1 (17-12-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/includes/feeds/traits/simple
@@ -25,7 +25,6 @@
  *             methods:     get_product
  *                          get_feed_id
  *             functions:   
- *                          get_nested_tag
  */
 trait Y4YM_T_Simple_Get_Ctru_Code {
 

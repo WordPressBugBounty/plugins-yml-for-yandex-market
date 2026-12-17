@@ -206,12 +206,13 @@ if ( ! function_exists( 'y4ym_strip_tags' ) ) {
 	}
 }
 
-if ( ! function_exists( 'get_nested_tag' ) ) {
+if ( ! function_exists( 'y4ym_get_nested_tag' ) ) {
 	/**
 	 * 
 	 * Splits the tag value into nested parts using the ` | ` separator.
 	 * 
 	 * @since 4.7.2
+	 * @version 5.14.1 (17-12-2026)
 	 * 
 	 * @param string $name_wrapper_tag 
 	 * @param string $name_nested_tag 
@@ -220,17 +221,17 @@ if ( ! function_exists( 'get_nested_tag' ) ) {
 	 * 
 	 * @return string
 	 */
-	function get_nested_tag( $name_wrapper_tag, $name_nested_tag, $tag_value, $result_xml = '' ) {
+	function y4ym_get_nested_tag( $name_wrapper_tag, $name_nested_tag, $tag_value, $result_xml = '' ) {
 
 		$elements = explode( "|", $tag_value );
 		if ( count( $elements ) > 1 ) {
 			$result_xml .= new Y4YM_Get_Open_Tag( $name_wrapper_tag );
 			foreach ( $elements as $element ) {
-				$result_xml .= new Y4YM_Get_Paired_Tag( $name_nested_tag, $element );
+				$result_xml .= new Y4YM_Get_Paired_Tag( $name_nested_tag, trim( $element ) );
 			}
 			$result_xml .= new Y4YM_Get_Closed_Tag( $name_wrapper_tag );
 		} else if ( count( $elements ) === (int) 1 ) {
-			$result_xml .= new Y4YM_Get_Paired_Tag( $name_wrapper_tag, $elements[0] );
+			$result_xml .= new Y4YM_Get_Paired_Tag( $name_nested_tag, trim( $elements[0] ) );
 		}
 		return $result_xml;
 

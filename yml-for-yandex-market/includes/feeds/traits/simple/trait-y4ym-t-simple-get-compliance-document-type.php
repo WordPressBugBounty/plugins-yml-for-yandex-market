@@ -5,7 +5,7 @@
  *
  * @link       https://icopydoc.ru
  * @since      5.9.0 (22-09-2026)
- * @version    5.9.0 (22-09-2026)
+ * @version    5.14.1 (17-12-2026)
  *
  * @package    Y4YM
  * @subpackage Y4YM/includes/feeds/traits/simple
@@ -25,7 +25,6 @@
  *             methods:     get_product
  *                          get_feed_id
  *             functions:   
- *                          get_nested_tag
  */
 trait Y4YM_T_Simple_Get_Compliance_Document_Type {
 
@@ -67,7 +66,6 @@ trait Y4YM_T_Simple_Get_Compliance_Document_Type {
 		}
 		$result_xml .= $this->get_simple_tag( $tag_name, $tag_value );
 		$compliance_document_link_tag_value = $this->get_simple_product_post_meta( 'compliance_document_link' );
-		var_dump( $compliance_document_link_tag_value );
 		$result_xml .= $this->get_simple_tag( 'compliance_document_link', $compliance_document_link_tag_value );
 		return $result_xml;
 
